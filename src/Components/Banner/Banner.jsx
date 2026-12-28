@@ -1,6 +1,7 @@
 import React from "react";
 import { useState, useEffect } from "react";
 import NetflixBannerLogo from "../../assets/image/logo.png";
+import bannerFallback from "../../assets/image/banner.jpeg";
 import { Play, Info } from "lucide-react";
 import styles from "./Banner.module.css";
 import { movieInstance } from "../../Utility/MovieInstance";
@@ -13,13 +14,16 @@ function Banner() {
 
   useEffect(() => {
     async function fetchBannerImage() {
-      const request = await movieInstance.get(requests.fetchNetflixOriginals);
+      try {
+        const request = await movieInstance.get(requests.fetchNetflixOriginals);
+        const results = request.data?.results || [];
 
-      setBannerImage(
-        request.data.results[
-          Math.floor(Math.random() * request.data.results.length)
-        ],
-      );
+        if (results.length > 0) {
+          setBannerImage(results[Math.floor(Math.random() * results.length)]);
+        }
+      } catch (error) {
+        console.error("Error fetching banner image:", error);
+      }
     }
 
     fetchBannerImage();
@@ -34,7 +38,9 @@ function Banner() {
       className={styles.banner}
       style={{
         backgroundSize: "cover",
-        backgroundImage: `url("${BANNER_BASE}${bannerImage?.backdrop_path}")`,
+        backgroundImage: bannerImage?.backdrop_path
+          ? `url("${BANNER_BASE}${bannerImage.backdrop_path}")`
+          : `url("${bannerFallback}")`,
       }}
     >
       <div className={styles.contents}>
