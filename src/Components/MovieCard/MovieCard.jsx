@@ -12,7 +12,9 @@ function MovieCard({ movie }) {
   const genres = movie?.genres || ["adventure", "action", "thriller"];
   const posterSrc =
     movie?.poster_path &&
-    (movie.poster_path.startsWith("http") || movie.poster_path.startsWith("/"))
+    (movie.poster_path.startsWith("http") ||
+      movie.poster_path.startsWith("data:") ||
+      movie.poster_path.startsWith("/assets/"))
       ? movie.poster_path
       : `${IMAGE_BASE}${movie?.poster_path}`;
 
