@@ -3,24 +3,27 @@ import styles from "./DisplayRow.module.css";
 import SlideShow from "../SlideShow/SlideShow";
 import { movieInstance } from "../../Utility/MovieInstance";
 import requests from "../../Utility/RequestUrls";
+import { movies as localMovies } from "../../Data/Data";
+
+const fallbackMovies = {
+  trending: localMovies,
+  netflixOriginals: [...localMovies].reverse(),
+  topRated: localMovies.slice(3).concat(localMovies.slice(0, 3)),
+  action: localMovies.filter((m) => m.genres?.includes("Action")).length
+    ? localMovies.filter((m) => m.genres?.includes("Action"))
+    : localMovies,
+};
 
 function DisplayRow() {
   useEffect(() => {
     fetchMovies();
   }, []);
 
-  const [movies, setMovies] = useState({
-    trending: [],
-    netflixOriginals: [],
-    topRated: [],
-    action: [],
-    comedy: [],
-    horror: [],
-    romance: [],
-    documentaries: [],
-  });
+  const [movies, setMovies] = useState(fallbackMovies);
 
   const fetchMovies = async () => {
+    if (!import.meta.env.VITE_TMDB_API_KEY) return;
+
     try {
       const [
         trendingRes,

@@ -13,6 +13,8 @@ function Banner() {
   const [bannerImage, setBannerImage] = useState({});
 
   useEffect(() => {
+    if (!import.meta.env.VITE_TMDB_API_KEY) return;
+
     async function fetchBannerImage() {
       try {
         const request = await movieInstance.get(requests.fetchNetflixOriginals);

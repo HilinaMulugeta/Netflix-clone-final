@@ -9,22 +9,27 @@ import { GoCheckCircleFill } from "react-icons/go";
 import { IoIosArrowDropdownCircle } from "react-icons/io";
 
 function MovieCard({ movie }) {
-  let genres = ["adventure", "action", "thriller"];
+  const genres = movie?.genres || ["adventure", "action", "thriller"];
+  const posterSrc =
+    movie?.poster_path &&
+    (movie.poster_path.startsWith("http") || movie.poster_path.startsWith("/"))
+      ? movie.poster_path
+      : `${IMAGE_BASE}${movie?.poster_path}`;
 
   return (
     <div className={styles.cardWrapper}>
       {/* poster image */}
       <img
         className={styles.poster}
-        src={`${IMAGE_BASE}${movie?.poster_path}`}
-        alt="poster image"
+        src={posterSrc}
+        alt={movie?.title || "poster image"}
       />
       {/* hover card */}
 
       <div className={styles.hoverCard}>
         {/* image */}
 
-        <img src={`${IMAGE_BASE}${movie?.poster_path}`} alt="hover image" />
+        <img src={posterSrc} alt={movie?.title || "hover image"} />
         {/* badge */}
 
         <div className={styles.badge}>Recently Added</div>
