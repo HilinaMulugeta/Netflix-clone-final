@@ -1,5 +1,5 @@
 import React from "react";
-import styles from "./movieCard.module.css";
+import styles from "./MovieCard.module.css";
 
 const IMAGE_BASE = "https://image.tmdb.org/t/p/w500";
 
